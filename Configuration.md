@@ -27,28 +27,39 @@ Due to the nature of the simulator, eclipsefs is expected to be executed in a cl
 ## FILES
 
        ~/.eclipse.json or /etc/eclipse.json for multi-user install
-           {
-            "port"                 : 8004,
-            "dhtport"              : 8005,
-            "max_job"              : 1024,
-            "config_relative_path" : "/etc/eclipse.json",
-            "headers_path"         : "/home/vicente/sandbox/include",
-            "libs_path"            : "/home/vicente/sandbox/lib",
-            "fs_path"              : "/home/vicente/mr_storage",
-            "localdir"             : "/scratch/vicente",
-            "fs_scratch_path"      : "/scratch/vicente/mr_storage",
-            "IPC_path"             : "/scratch/vicente/socket",
-            "master_address"       : "192.168.1.201",
-            "nodes"                : [
-              "192.168.1.1",
-              "192.168.1.2",
-              "192.168.1.3",
-              "192.168.1.4",
-              "192.168.1.5",
-              "192.168.1.6",
-              "192.168.1.7",
-              "192.168.1.8",
-              "192.168.1.9",
-              "192.168.1.10"
-            ]
-           }
+       {
+        "name"    : "Raven cluster eclipseMR file",
+        "max_job" : 1024,
+       
+        "log" : {
+          "type" : "LOG_LOCAL6",
+          "name" : "ECLIPSE"
+        },
+       
+        "path" : {
+          "filesystem" : "/home/vicente/eclipse_storage/",
+          "scratch"    : "/scratch/vicente/storage",
+          "ipc"        : "/scratch/vicente/socket"
+        },
+       
+        "cache" : {
+          "numbin" : 100
+        },
+       
+        "network" : {
+          "port_mapreduce" : 8008,   
+          "port_cache"     : 8009,
+          "iface"          : "em1",
+          "master"         : "10.20.13.123",
+          "nodes"          : [
+            "10.20.13.124",
+            "10.20.13.125",
+            "10.20.13.126",
+            "10.20.13.127",
+            "10.20.13.128",
+            "10.20.13.129",
+            "10.20.13.130",
+            "10.20.13.131"
+          ]
+        }
+       }
