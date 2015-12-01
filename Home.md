@@ -1,1 +1,6 @@
-Welcome to the Eclipse2 wiki!
+Index
+=====
+
+[[Installation]]
+
+[[Configuration]]
