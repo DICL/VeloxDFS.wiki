@@ -4,3 +4,5 @@ Index
 [[Installation]]
 
 [[Configuration]]
+
+[[FAQ]]
