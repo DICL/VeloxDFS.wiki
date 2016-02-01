@@ -14,4 +14,12 @@
 - Include comments using doxygen format
 - Using marker for folding is optional but most of the classes in the project uses it. 
 
-## Recommended VIM settings for this coding style:
+## Recommended VIM's settings for this coding style:
+
+    "Indentation
+    set shiftwidth=2
+    set expandtab
+    set tabstop=2
+    set backspace=2
+    set foldmethod=marker
+    set cino=N-s
