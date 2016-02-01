@@ -23,3 +23,4 @@
     set backspace=2
     set foldmethod=marker
     set cino=N-s
+    match Error /{{{\|}}}/
