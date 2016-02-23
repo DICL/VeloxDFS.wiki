@@ -6,7 +6,8 @@
  4. Go to the the building folder and run.
 
     
-    $ sh ../Eclipse2/configure --prefix ~/sandbox
-    $ make -j8 check
+     `$ sh ../Eclipse2/configure --prefix ~/sandbox`
+
+     `$ make -j8 check`
 
  5. Repeat step 4 until you debug all your errors.
