@@ -1,3 +1,4 @@
+``` language:json
 {
  "name"    : "Sample configuration file",
  "log" : {
@@ -55,3 +56,4 @@
    "replica" : 3
  }
 }
+```
