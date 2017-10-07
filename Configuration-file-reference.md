@@ -1,59 +1,78 @@
 ``` language:json
 {
- "name"    : "Sample configuration file",
+ "name"    : "Sample eclipseMR conf file",
+ "max_job" : 1024,
+
  "log" : {
    "type" : "LOG_LOCAL6",
-   "name" : "ECLIPSE"
+   "name" : "ECLIPSE",
+   "mask" : "info"
  },
 
  "path" : {
+   "scratch"      : "/scratch/vicente/storage",
    "idata"        : "/scratch/vicente/idata",
-   "scratch"      : "/scratch/vicente/mr_storage",
    "metadata"     : "/scratch/vicente/",
-   "applications" : "/scratch/vicente/app"
+   "applications" : "/scratch/vicente/apps"
  },
 
  "cache" : {
-   "numbin"      : 100,
-   "size"        : 200000,
-   "concurrency" : 4
+   "numbin" : 100,
+   "size" :   200000,
+   "concurrency" : 1
  },
 
  "network" : {
    "ports" : {
-     "internal" : 8008,
-     "client"   : 8009
+     "internal" : 8318,
+     "client"   : 8319,
+     "mapreduce"   : 8321
    },
 
-   "serialization" : "binary",
-   "iface"         : "eth0",
-   "nodes"         : [
-     "192.168.1.11",
-     "192.168.1.12",
-     "192.168.1.13",
-     "192.168.1.14",
-     "192.168.1.15",
-     "192.168.1.16",
-     "192.168.1.17",
-     "192.168.1.18",
-     "192.168.1.19",
-     "192.168.1.20",
-     "192.168.1.21",
-     "192.168.1.22",
-     "192.168.1.23",
-     "192.168.1.24",
-     "192.168.1.25",
-     "192.168.1.26",
-     "192.168.1.27",
-     "192.168.1.28",
-     "192.168.1.29"
-   ]
+   "iface"          : "eth0",
+   "nodes"          : [
+     "172.20.1.40",
+     "172.20.1.41",
+     "172.20.1.42",
+     "172.20.1.43",
+     "172.20.1.44",
+     "172.20.1.47",
+     "172.20.1.48",
+     "172.20.1.49"
+   ],
+   "serialization"   : "binary"
  },
 
  "filesystem" : {
-   "block"   : 534217728,
-   "buffer"  : 512,
+   "block"  : 2000,
+   "buffer" : 512,
    "replica" : 3
+ },
+
+ "mapreduce" : {
+   "reduce_slot" : 4,
+   "iblock_size" : 134217000,
+   "write_buf_size" : 5120000,
+   "mappers" : 4 
+ },
+
+ "addons" : {
+   "zk" : {
+     "enabled" : "true",
+     "addr" : "dumbomaster",
+     "port" : "2181",
+     "client_path" : "/home/vicente/opt/zookeeper-3.4.10/bin/zkCli.sh"
+   },
+
+   "disk_id" : "sdb",
+   "disk_monitor_tick" : 5,
+   "block_scheduler" : "scheduler_score_based",
+   "alpha" : "0.5",
+   "beta" : "0.5"
+  },
+ "launcher" : {
+   "DFS" : "eclipse_node",
+   "MR" : "eclipse_node_mr"
  }
 }
 ```
