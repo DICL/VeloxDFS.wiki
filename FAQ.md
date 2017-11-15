@@ -1,3 +1,7 @@
+<!-- 
+vim: ft=markdown 
+@page FAQ
+-->
 ### Automake can not find boost libraries even though they are installed.
 
 For GCC you must specify in LIBRARY_PATH the location of the the libraries, normally writing in your .bashrc the next line will make the trick:

@@ -1,3 +1,7 @@
+<!-- 
+vim: ft=markdown 
+@page Developing Velox
+-->
 # HOW-TO add a new class
 
  1. Create the header file `.hh` and the definition file `.cc` for the class inside the `src/` directory.
@@ -11,3 +15,4 @@
      `$ make -j8 check`
 
  5. Repeat step 4 until you debug all your errors.
+

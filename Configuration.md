@@ -1,5 +1,8 @@
+<!-- 
+vim: ft=markdown 
+@page Configuration 
+-->
 ## NAME
-
 eclipsefs - Distributed MapReduce experimental middle-ware
 
 ## SYNOPSIS
@@ -63,3 +66,4 @@ Due to the nature of the simulator, eclipsefs is expected to be executed in a cl
           ]
         }
        }
+

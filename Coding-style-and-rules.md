@@ -1,3 +1,7 @@
+<!-- 
+vim: ft=markdown 
+@page Coding style 
+-->
 ## Indentation
 - No tabs, 2 spaces 
 - namespaces are not indented

@@ -1,3 +1,7 @@
+<!-- 
+vim: ft=markdown
+@page Installation 
+-->
 COMPILING & INSTALLING
 =====================
 
@@ -15,7 +19,7 @@ For single user installation for developers
 
     $ mkdir -p local_eclipse/{tmp,sandbox}                 # Create a sandbox directories
     $ cd local_eclipse                                     # enter in the directory
-    $ git clone git@github.com:DICL/Eclipse.git            # Clone the project from github
+    $ git clone git@github.com:DICL/VeloxDFS.git           # Clone the project from github
     $ sh autogen.sh                                        # Generate configure script 
     $ cd ../tmp                                            # Go to building folder
     $ sh ../Eclipse/configure --prefix=`pwd`/../sandbox    # Generate Makefile
@@ -29,21 +33,14 @@ For single user installation for developers
     ### This last command will be needed whenever you want to recompile the source
     $ make [-j#] install                                   # Compile & install add -j flag to speed up
 
-Now edit in your **~/.bashrc** or **~/.profile**:
+Now edit in your `~/.bashrc` or `~/.profile`:
 
     export PATH="/home/*..PATH/To/eclipse/..*/sandbox/bin":$PATH
     export LIBRARY_PATH="/home/*..PATH/To/eclipse/..*/sandbox/lib"
     export C_INCLUDE_PATH="/home/*..PATH/To/eclipse/..*/sandbox/include"
     export MANPATH=`manpath`:/home*..PATH/To/eclipse/..*/sandbox/share/man
 
-For the configuration refer to the manpage:
-
-    $ man eclipsefs
-
-or 
-
-  [[Configuration]]
-
 <!--links-->
 [boost]: http://www.boost.org/users/history/version_1_58_0.html
 [rvm]:   https://rvm.io/
+
