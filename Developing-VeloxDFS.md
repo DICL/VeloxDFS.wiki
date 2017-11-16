@@ -10,7 +10,7 @@ vim: ft=markdown
  4. Go to the the building folder and run.
 
     
-     `$ sh ../Eclipse2/configure --prefix ~/sandbox`
+     `$ sh ../VeloxDFS/configure --prefix ~/sandbox`
 
      `$ make -j8 check`
 
