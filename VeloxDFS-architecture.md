@@ -2,6 +2,7 @@
 ## Distributed file system module
 ### Class diagram
 
+![VeloxDFS classes] (vdfs-class-diagram.png)
 
 #### FileLeader 
 - It can be regarded as the file metadata holder routines
