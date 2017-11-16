@@ -2,68 +2,54 @@
 vim: ft=markdown 
 @page Configuration 
 -->
-## NAME
-eclipsefs - Distributed MapReduce experimental middle-ware
+## How to configure VeloxDFS
+Installing VeloxDFS is quite a challenge, yet configure it is not far from easy. 
 
-## SYNOPSIS
-The framework is mainly governed by *ecfs*:
+VeloxDFS relies on configuration files _".eclipse.json"_ to obtains its setups. There are several variables 
+that need to be used in order to make Velox work.
 
-    ecfs [-v|--help] launch|close|status
+### Where to write `.eclipse.json` file
+It depends whether you want to have a system wide configuration file or not. Velox will give priority to the  `~/.eclipse.json` than to the system wide `/etc/eclipse.json`.
 
-*ecfs* will intelligently call the inner binaries:
+### Essential variables and their meanings:
+#### Network settings
 
-     client master cacheserver and eclipse
+    "network" : {
+    "ports" : {
+      "internal" : 8318,             # Port used internally in Velox
+      "client"   : 8319,             # Port used between client and Velox
+      "mapreduce"   : 8321           # Port used for Mapreduce engine (Only for VeloxMR) 
+    },
+ 
+    "iface"          : "eth0",       # Interface name
+    "nodes"          : [             # List of nodes to run VeloxDFS
+      "172.20.1.40",
+      "172.20.1.41",
+      ...
+      "172.20.1.47",
+      "172.20.1.48",
+      "172.20.1.49"
+    ],
+    "serialization"   : "binary"    # Either binary or xml (use xml for debugging)
+    },
 
-## REQUIREMENTS
-        
-Due to the nature of the simulator, eclipsefs is expected to be executed in a cluster
- with a NFS common partition among all the nodes
+#### File system settings
 
- + A shared partition in all the nodes (usually home partition).
- + Individual partiton in each node (usually called scratch by convention).
- + A ruby interpreter (version >= 2.0.0) with the next gems:
-   - awesome_print
-   - pry
-   - ffi
- + [OPTIONAL] UnitTest++ installed for running the tests
+    "filesystem" : {
+      "block"  : 2000,      # Size of block (in Bytes)
+      "buffer" : 512,       # Size of file buffers (in Bytes)
+      "replica" : 3         # Number of replicas per block
+    },
 
-## FILES
+    "path" : {
+      "scratch"      : "/scratch/vicente/storage",   # Where to save blocks
+      "metadata"     : "/scratch/vicente/"           # Where to save metadata file
+    },
 
-       ~/.eclipse.json or /etc/eclipse.json for multi-user install
-       {
-        "name"    : "Raven cluster eclipseMR file",
-        "max_job" : 1024,
-       
-        "log" : {
-          "type" : "LOG_LOCAL6",
-          "name" : "ECLIPSE"
-        },
-       
-        "path" : {
-          "filesystem" : "/home/vicente/eclipse_storage/",
-          "scratch"    : "/scratch/vicente/storage",
-          "ipc"        : "/scratch/vicente/socket"
-        },
-       
-        "cache" : {
-          "numbin" : 100
-        },
-       
-        "network" : {
-          "port_mapreduce" : 8008,   
-          "port_cache"     : 8009,
-          "iface"          : "em1",
-          "master"         : "10.20.13.123",
-          "nodes"          : [
-            "10.20.13.124",
-            "10.20.13.125",
-            "10.20.13.126",
-            "10.20.13.127",
-            "10.20.13.128",
-            "10.20.13.129",
-            "10.20.13.130",
-            "10.20.13.131"
-          ]
-        }
-       }
+#### Logger settings
 
+    "log" : {
+      "type" : "LOG_LOCAL6",    # Log type for rsyslog (One per user)
+      "name" : "ECLIPSE",       
+      "mask" : "info"           # Log messages above this log level
+    },
