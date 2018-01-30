@@ -94,6 +94,8 @@ This part is much harder and relies on more obscure git features. The idea is to
           $ git apply --check file.patch  # Check patch 
           $ git am < file.patch           # Apply patch
  
+ 4. Create Pull request and follow the steps on the first section.
+ 
 
 <!-- Links -->
 
